@@ -28,3 +28,14 @@ Instead of hardcoding 10 separate `NewsFeedCard` widgets and 20 separate `Notifi
 - **Challenges & Solutions**:
   - *Scrolling & Overflow with 20 Notifications*: A static `Column` would overflow vertically once 20 notifications were added. Replacing it with `ListView.separated` and `Divider` resolved vertical overflow, while wrapping the text `Column` inside `NotificationWidget` with `Expanded` prevented horizontal overflow on narrower screens.
   - *State Synchronization*: Keeping the `AppBar` title, `PageView` page, and `BottomNavigationBar` active tab in sync was handled by updating `_selectedIndex` in both `onPageChanged` and `_onTappedBar`.
+
+
+## Lab Activity 3: Discussion
+
+### Integrating Widgets into Another Screen
+To build `ProfileScreen` cleanly and avoid duplicating UI code, existing reusable widgets—`NewsFeedCard`, `NotificationWidget`, `CustomText`, and `CustomButton`—were integrated directly into `profile_screen.dart`. `NewsFeedCard` powers the profile **Posts** tab (wall posts), `NotificationWidget` powers the **About** tab with an optional `avatarImage` parameter, `CustomButton` handles the **Follow** and **Message** actions, and `GridView.count` renders the **Photos** tab.
+
+### Challenges Encountered and How They Were Addressed
+- **Handling Asset, Network, and Empty Images Safely**: Different screens pass either local `assets/` paths, remote URLs, or empty/null values. This was solved in `NewsFeedCard` and `NotificationWidget` by checking for `null` or empty strings first, using `Image.asset` / `AssetImage` when the path starts with `assets/`, using `Image.network` / `NetworkImage` otherwise, and providing `errorBuilder` / `Icons.person` fallbacks when an image is missing or fails to load.
+- **Matching Widget Interfaces Across Screens**: Reusing `NewsFeedCard` and `NotificationWidget` in `ProfileScreen` required aligning parameter names (`numLikes`, `avatarUrl`, `name`, `post`, `description`) and making `avatarImage` optional in `NotificationWidget` so existing notifications continue working without breaking.
+- **Scrollable Profile with Tabs**: Nesting a `TabBarView` inside a `SingleChildScrollView` requires bounded height; wrapping `TabBarView` in a `SizedBox` with `ScreenUtil().setHeight(...)` allowed all three tabs (**Posts**, **About**, **Photos**) to render smoothly.

@@ -52,12 +52,13 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
                   backgroundColor: Colors.grey[300],
-                  backgroundImage: widget.avatarUrl == null
+                  backgroundImage:
+                      widget.avatarUrl == null || widget.avatarUrl!.isEmpty
                       ? null
                       : widget.avatarUrl!.startsWith('assets/')
                       ? AssetImage(widget.avatarUrl!)
                       : NetworkImage(widget.avatarUrl!) as ImageProvider,
-                  child: widget.avatarUrl == null
+                  child: widget.avatarUrl == null || widget.avatarUrl!.isEmpty
                       ? Icon(
                           Icons.person,
                           size: ScreenUtil().setSp(28),

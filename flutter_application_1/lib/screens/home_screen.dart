@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobprog_delacruz/constants.dart';
 import 'package:mobprog_delacruz/screens/newsfeed_screen.dart';
 import 'package:mobprog_delacruz/screens/notifications_screen.dart';
+import 'package:mobprog_delacruz/screens/profile_screen.dart';
 import 'package:mobprog_delacruz/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -18,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<String> _titles = [
     'nihub',
     'Notifications',
-    'Profile',
+    'Mark Dwayne Dela Cruz',
   ];
 
   @override
@@ -54,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

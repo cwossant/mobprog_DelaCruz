@@ -15,16 +15,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Steve Rogers',
       'post': 'I can do this all day!',
       'description': 'Liked your post • 2m ago',
+      'avatarImage': 'https://i.pravatar.cc/150?img=12',
     },
     {
       'name': 'Jamal',
       'post': 'I saw a cop car today',
       'description': 'Commented on your post • 5m ago',
+      'avatarImage': 'assets/images/profile.jpg',
     },
     {
       'name': 'Patrick star',
       'post': 'Kamusta everyone!',
       'description': 'Shared your post • 10m ago',
+      'avatarImage': '',
     },
     {
       'name': 'SpongeBob',
@@ -127,6 +130,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            avatarImage: item['avatarImage'],
           );
         },
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mobprog_delacruz/widgets/notification_widget.dart';
+import 'package:mobprog_delacruz/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -18,6 +18,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
     },
     {
       'name': 'Jamal',
+      'avatarImage': 'assets/images/profile.jpg',
+      'imageUrl': 'assets/images/copcar.jpg',
+      'date': 'December 1, 2023',
+      'numOfLikes': '1000',
       'post': 'I saw a cop car today',
       'description': 'Commented on your post • 5m ago',
     },
@@ -123,10 +127,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            avatarImage: item['avatarImage'],
+            imageUrl: item['imageUrl'] ?? '',
+            date: item['date'] ?? '',
+            numOfLikes: int.tryParse(item['numOfLikes'] ?? '') ?? 0,
           );
         },
       ),

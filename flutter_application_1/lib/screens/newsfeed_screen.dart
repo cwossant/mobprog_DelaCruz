@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobprog_delacruz/widgets/newsfeed_card.dart';
+import 'package:mobprog_delacruz/widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -37,7 +37,8 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 245,
       'hasImage': true,
       'avatarUrl': 'https://i.pravatar.cc/150?img=8',
-      'imageUrl': 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
     },
     {
       'userName': 'Mia Santos',
@@ -46,7 +47,8 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 64,
       'hasImage': true,
       'avatarUrl': 'https://i.pravatar.cc/150?img=5',
-      'imageUrl': 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
     },
     {
       'userName': 'Liam Cruz',
@@ -63,7 +65,8 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 312,
       'hasImage': true,
       'avatarUrl': 'https://i.pravatar.cc/150?img=9',
-      'imageUrl': 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
     },
     {
       'userName': 'Noah Mendoza',
@@ -80,7 +83,8 @@ class NewsFeedScreen extends StatelessWidget {
       'numLikes': 154,
       'hasImage': true,
       'avatarUrl': 'https://i.pravatar.cc/150?img=16',
-      'imageUrl': 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80',
     },
     {
       'userName': 'Ethan Dela Cruz',
@@ -98,7 +102,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post['userName'] as String,
           postContent: post['postContent'] as String,
           date: post['date'] as String,

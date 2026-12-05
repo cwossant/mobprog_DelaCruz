@@ -1,7 +1,8 @@
+import 'profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:mobprog_delacruz/constants.dart';
 import 'package:mobprog_delacruz/screens/newsfeed_screen.dart';
-import 'package:mobprog_delacruz/screens/notifications_screen.dart';
+import 'package:mobprog_delacruz/screens/notification_screen.dart';
 import 'package:mobprog_delacruz/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,11 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  static const List<String> _titles = [
-    'nihub',
-    'Notifications',
-    'Profile',
-  ];
+  static const List<String> _titles = ['nihub', 'Notifications', 'Profile'];
 
   @override
   void dispose() {
@@ -54,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -63,18 +60,12 @@ class _HomeScreenState extends State<HomeScreen> {
         showSelectedLabels: true,
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         unselectedItemColor: fbSecondary,
